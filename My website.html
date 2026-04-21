@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arabi | Frontend Developer</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+  scroll-behavior:smooth; 
+}
+
+body{
+  background: linear-gradient(-45deg,#1d2671,#c33764,#2c5364,#0f2027);
+  background-size:400% 400%;
+  animation:gradient 15s ease infinite;
+  color:white;
+  transition:0.5s;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* LIGHT MODE */
+.light{
+  background:white;
+  color:black;
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,0.3);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+nav .logo{
+  font-size:28px;
+  font-weight:bold;
+}
+nav ul{
+  display:flex;
+  list-style:none;
+}
+nav ul li{
+  margin-left:25px;
+}
+nav ul li a{
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+  transition:0.3s;
+}
+nav ul li a:hover{
+  color:#00f2fe;
+}
+.toggle-btn{
+  cursor:pointer;
+  padding:8px 16px;
+  border-radius:20px;
+  background:#00f2fe;
+  color:black;
+  font-weight:bold;
+}
+
+/* HERO */
+.hero{
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hero h1{
+  font-size:60px;
+}
+.hero span{
+  color:#00f2fe;
+}
+.hero p{
+  margin-top:12px;
+  font-size:22px;
+  opacity:0.9;
+}
+.hero button{
+  margin-top:25px;
+  padding:12px 35px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:#00f2fe;
+  color:black;
+  font-weight:bold;
+  transition:0.3s;
+}
+.hero button:hover{
+  transform:scale(1.05);
+}
+
+/* ABOUT */
+.about{
+  padding:80px 20px;
+  text-align:center;
+  max-width:900px;
+  margin:auto;
+}
+.about h2{
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+/* PROJECTS */
+.projects{
+  padding:80px 20px;
+  text-align:center;
+}
+.projects h2{
+  font-size:36px;
+  margin-bottom:40px;
+}
+.project-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+.project-card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  border-radius:15px;
+  width:280px;
+  padding:25px;
+  transition:0.4s;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+.project-card:hover{
+  transform:translateY(-10px) scale(1.02);
+}
+.project-card img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+.project-card h3{
+  margin-bottom:10px;
+}
+.project-card p{
+  font-size:14px;
+  margin-bottom:10px;
+}
+.project-btn{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.project-btn button{
+  padding:8px 18px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+  background:#00f2fe;
+}
+
+/* SKILLS */
+.skills{
+  padding:80px 20px;
+  text-align:center;
+}
+.skills h2{
+  font-size:36px;
+  margin-bottom:30px;
+}
+.skill-box{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+.skill{
+  background:rgba(255,255,255,0.2);
+  padding:12px 22px;
+  border-radius:25px;
+  font-weight:bold;
+}
+
+/* CONTACT */
+.contact{
+  padding:80px 20px;
+  text-align:center;
+  background:rgba(0,0,0,0.3);
+}
+.contact h2{
+  font-size:32px;
+  margin-bottom:15px;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  background:black;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{
+    flex-direction:column;
+    gap:10px;
+  }
+  .project-container{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+
+</style>
+
+</head>
+<body id="body">
+
+<nav>
+  <div class="logo">Arabi</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="toggle-btn" onclick="toggleMode()">Light / Dark</div>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Hi, I'm <span>Arabi</span></h1>
+  <p>Frontend Developer</p>
+  <button onclick="scrollToProjects()">View Projects</button>
+</section>
+
+<section class="about" id="about">
+  <h2>About Me</h2>
+  <p>
+    Passionate frontend developer skilled in HTML, CSS and JavaScrip.
+    I enjoy building modern, responsive, and professional websites.
+    I am skilled in web development, web designing, and app development. I create professional and creative digital solutions tailored to your needs
+    My expertise includes building responsive websites, modern UI designs, custom apps, and seamless integration for businesses and individuals.
+        
+  </p>
+</section>
+
+<section class="projects" id="projects">
+  <h2>My Projects</h2>
+  <div class="project-container">
+    <div class="project-card">
+      <img src="https://picsum.photos/400/200">
+      <h3>Advanced Weather App</h3>
+      <p>weather app.</p>
+      <div class="project-btn">
+        <button onclick="window.open('https://github.com/arabi-nuzum/Advanced-weather-app', '-blank')"> GitHub</button>
+        <button onclick="window.open('https://arabi-nuzum.github.io/Advanced-weather-app/', '-blank')"> Live demo</button> 
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://picsum.photos/401/200">
+      <h3>Todo-App</h3>
+      <p>task management.</p>
+      <div class="project-btn">
+         <button onclick="window.open('https://github.com/arabi-nuzum/Todo-app', '-blank')"> GitHub</button>
+          <button onclick="window.open('https://arabi-nuzum.github.io/Todo-app/', '-blank')">live demo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Skills</h2>
+  <div class="skill-box">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">React</div>
+    <div class="skill">Git</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Me</h2>
+  <p>Email : arabi@email.com</p>
+</section>
+
+<footer>
+  <p>© 2026 Arabi Portfolio</p>
+</footer>
+
+<script>
+function scrollToProjects(){
+  document.getElementById("projects").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleMode(){
+  document.getElementById("body").classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
